@@ -3,7 +3,7 @@ import { LinkButton } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <Container className="py-24 text-center">
+    <Container className="pt-32 pb-24 text-center">
       <p className="text-sm font-semibold uppercase tracking-widest text-zinc-500">
         404
       </p>

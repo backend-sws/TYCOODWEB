@@ -172,7 +172,7 @@ export function LeadCaptureForm({
           <legend className="text-sm font-semibold text-foreground">
             Select Service <span aria-hidden="true">*</span>
           </legend>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:grid-cols-3">
             {leadInterestValues.map((value) => {
               const id = `service-radio-${value}`;
               const checked = serviceInterest === value;

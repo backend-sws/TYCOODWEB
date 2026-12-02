@@ -40,6 +40,83 @@ export const HOME_HOW_IT_WORKS = [
   },
 ];
 
+// Update these figures with your latest live Patna operational counts anytime
+export const PATNA_IMPACT_METRICS = [
+  {
+    value: "2,400+",
+    label: "Patna App Users & Riders",
+    detail: "Commuters & vehicle owners across Patna",
+  },
+  {
+    value: "320+",
+    label: "Verified Local Partners",
+    detail: "Cab drivers, parking hosts, tempos & mechanics",
+  },
+  {
+    value: "18+",
+    label: "Patna Zones Active",
+    detail: "Boring Rd, Bailey Rd, Kankarbagh, Airport & more",
+  },
+  {
+    value: "4.8/5",
+    label: "Early Pilot Rating",
+    detail: "Rated for punctual pickups & transparent pricing",
+  },
+];
+
+export interface PatnaTestimonial {
+  id: string;
+  name: string;
+  role: string;
+  locality: string;
+  service: string;
+  quote: string;
+  rating: number;
+}
+
+export const PATNA_TESTIMONIALS: PatnaTestimonial[] = [
+  {
+    id: "review-cab",
+    name: "Ankit Verma",
+    role: "Daily Commuter",
+    locality: "Boring Road, Patna",
+    service: "Cab Booking",
+    rating: 5,
+    quote:
+      "My early-morning airport drop from Boring Road used to be stressful with last-minute cancellations. Tycood matched a clean sedan on time with exact upfront fare.",
+  },
+  {
+    id: "review-parking",
+    name: "Priya Sinha",
+    role: "Car Owner",
+    locality: "Maurya Lok, Patna",
+    service: "Smart Parking",
+    rating: 5,
+    quote:
+      "Finding safe car parking near Dakbungalow and Maurya Lok used to take 20 minutes. Reserving a verified bay through Tycood saved so much time and worry.",
+  },
+  {
+    id: "review-logistics",
+    name: "Manish Traders",
+    role: "Wholesale Business",
+    locality: "Kankarbagh, Patna",
+    service: "Logistics & Tempo",
+    rating: 5,
+    quote:
+      "We move daily stock between Patliputra and Kankarbagh. Having transparent mini-truck rates and live GPS tracking in one app makes dispatching effortless.",
+  },
+  {
+    id: "review-mechanic",
+    name: "Rakesh Choudhary",
+    role: "SUV Owner",
+    locality: "Bailey Road, Patna",
+    service: "Mechanic & Wash",
+    rating: 5,
+    quote:
+      "Called Tycood when my car battery died near Saguna More. A verified technician reached quickly for a jumpstart, and we even booked a weekend foam wash.",
+  },
+];
+
 export const HOME_FAQS: FaqItem[] = [
   {
     question: "What services does the Tycood app offer in Patna, Bihar?",

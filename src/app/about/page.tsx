@@ -18,7 +18,7 @@ export const metadata: Metadata = constructMetadata({
 
 export default function AboutPage() {
   return (
-    <Container className="py-10 sm:py-14">
+    <Container className="pt-26 pb-12 sm:pt-30 sm:pb-14">
       <SeoBreadcrumbs
         items={[
           { label: "Home", href: "/" },

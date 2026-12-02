@@ -3,29 +3,40 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Car,
   CheckCircle2,
+  Clock3,
   MapPin,
-  ParkingSquare,
-  Truck,
-  Wrench,
+  MessageCircle,
+  PhoneCall,
+  ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { AppDownloadActions } from "@/components/seo/app-download-actions";
+import { HeroCinemaPlayer } from "@/features/marketing/components/hero-cinema-player";
+import { PatnaMarquee } from "@/features/marketing/components/patna-marquee";
+import { DrivingCarShowcase } from "@/features/marketing/components/driving-car-showcase";
+import { ServicesZigzagRoute } from "@/features/marketing/components/services-zigzag-route";
+import { ImpactAndReviews } from "@/features/marketing/components/impact-and-reviews";
+import {
+  CommuterCharacter,
+  PartnerDriverCharacter,
+  SupportAdvisorCharacter,
+} from "@/features/marketing/components/tycood-characters";
 import { FaqSection } from "@/features/showcase/components/faq-section";
 import { LeadCaptureForm } from "@/features/leads/components/lead-capture-form";
-import { SERVICE_LIST } from "@/features/services/data/services.data";
 import {
   HOME_FAQS,
   HOME_HOW_IT_WORKS,
   HOME_TRUST_HIGHLIGHTS,
 } from "@/features/marketing/data/home.data";
 import { constructMetadata } from "@/lib/seo/metadata";
-import type { ServiceSlug } from "@/types";
+import { getWhatsAppLink, siteConfig } from "@/config/site";
 
 export const metadata: Metadata = constructMetadata({
   title: "Cab Booking, Parking, Logistics & Mechanic App in Patna, Bihar",
@@ -41,247 +52,378 @@ export const metadata: Metadata = constructMetadata({
   ],
 });
 
-const SERVICE_ICONS: Record<ServiceSlug, typeof Car> = {
-  "cab-booking": Car,
-  parking: ParkingSquare,
-  logistics: Truck,
-  mechanic: Wrench,
-};
-
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero Section */}
-      <div className="bg-linear-to-b from-mint-soft via-white to-white">
-        <Container className="pt-10 pb-14 sm:pt-16 sm:pb-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+      {/* 1. Light Mint-Soft Hero Section with Signature Background Watermark + Animated Effects Reel */}
+      <div className="relative overflow-hidden bg-linear-to-b from-[#E9F7F5] via-[#F7FCFB] to-white pt-24 pb-14 sm:pt-28 sm:pb-20">
+        <div className="bg-grid-teal pointer-events-none absolute inset-0 opacity-45" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-teal-300/20 blur-3xl"
+        />
+        <p
+          aria-hidden="true"
+          className="font-display pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 text-6xl font-black tracking-[0.2em] whitespace-nowrap text-brand/[0.035] select-none sm:text-8xl lg:text-[9.5rem]"
+        >
+          TYCOOD
+        </p>
+
+        <Container className="relative">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <Badge tone="accent">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                Now Launching in Patna, Bihar
-              </Badge>
-              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-                One App in Patna for Cabs, Parking, Logistics &amp; Mechanic Care.
+              <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-3.5 py-1.5 text-xs font-bold text-brand shadow-2xs">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                <span>Launching Across Patna, Bihar</span>
+              </div>
+
+              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+                One App in Patna for{" "}
+                <span className="bg-linear-to-r from-brand to-brand-secondary bg-clip-text text-transparent">
+                  Cabs, Parking, Logistics &amp; Mechanic Care.
+                </span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
-                Skip juggling multiple apps. Book verified city &amp; airport cabs, find safe
-                hourly or monthly parking, ship goods across town, and get doorstep mechanic
-                help across Patna, Bihar.
+
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:mt-5 sm:text-lg">
+                From Boring Road commutes and Patna Airport pickups to safe parking near
+                Maurya Lok, tempo logistics, and roadside repairs — Tycood keeps Patna
+                moving smoothly.
               </p>
 
-              <AppDownloadActions className="mt-7" />
+              <AppDownloadActions className="mt-7 sm:mt-8" />
 
-              <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-medium text-slate-600">
+              <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-semibold text-slate-700">
                 <Link
                   href="#lead-callback"
-                  className="inline-flex items-center gap-1.5 text-brand underline underline-offset-4 hover:text-brand-secondary"
+                  className="inline-flex items-center gap-1.5 text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-secondary"
                 >
-                  Request Instant Callback
+                  Request Free Callback
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <span>&bull;</span>
-                <Link
-                  href="#services-grid"
-                  className="hover:text-brand"
-                >
-                  Explore All 4 Services
+                <Link href="#services-grid" className="hover:text-brand">
+                  Explore 4 Services
                 </Link>
               </div>
+
+              <dl className="mt-7 grid grid-cols-1 gap-3 rounded-2xl border border-teal-100 bg-white/85 p-3.5 shadow-2xs backdrop-blur-sm min-[360px]:grid-cols-3 sm:mt-8 sm:p-4">
+                <div>
+                  <dt className="text-[10px] font-semibold text-slate-500 uppercase sm:text-[11px]">
+                    Core Services
+                  </dt>
+                  <dd className="mt-0.5 text-sm font-extrabold text-brand min-[380px]:text-base sm:text-lg">
+                    4-in-1 App
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-semibold text-slate-500 uppercase sm:text-[11px]">
+                    Launch City
+                  </dt>
+                  <dd className="mt-0.5 text-sm font-extrabold text-brand min-[380px]:text-base sm:text-lg">
+                    Patna, BR
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-semibold text-slate-500 uppercase sm:text-[11px]">
+                    Support
+                  </dt>
+                  <dd className="mt-0.5 text-sm font-extrabold text-brand min-[380px]:text-base sm:text-lg">
+                    24/7 Local
+                  </dd>
+                </div>
+              </dl>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-teal-200/80 bg-brand-dark p-3 shadow-lg">
-                <Image
-                  src="/images/tycood-hero-mobility.jpg"
-                  alt="Tycood white sedan driving along a teal connected city route in Patna"
-                  width={1024}
-                  height={1010}
-                  priority
-                  className="h-auto w-full rounded-2xl object-cover"
-                />
-              </div>
+              <HeroCinemaPlayer />
             </div>
           </div>
         </Container>
       </div>
 
-      {/* 2. Trust Highlights Strip */}
-      <div className="border-y border-teal-100 bg-mint-soft/70">
-        <Container className="py-8">
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {HOME_TRUST_HIGHLIGHTS.map((item) => (
-              <li key={item.title} className="flex items-start gap-3">
-                <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-brand"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="text-sm font-bold text-foreground">{item.title}</p>
-                  <p className="mt-0.5 text-xs leading-5 text-slate-600">{item.detail}</p>
-                </div>
+      {/* 2. Continuous Moving Patna Marquee Strip */}
+      <PatnaMarquee />
+
+      {/* 3. Driving Car Showcase (Full-Width Route + Roadside Characters) */}
+      <DrivingCarShowcase />
+
+      {/* 4. Trust Highlights Strip */}
+      <div className="border-b border-teal-100 bg-white">
+        <Container className="py-6 sm:py-8">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+            {HOME_TRUST_HIGHLIGHTS.map((item, idx) => (
+              <li key={item.title}>
+                <ScrollReveal variant="fade-up" delayMs={idx * 75} className="h-full">
+                  <div className="flex h-full flex-col items-start gap-2 rounded-2xl border border-teal-100 bg-mint-soft/70 p-3.5 sm:flex-row sm:gap-3 sm:p-4">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-2xs sm:h-9 sm:w-9">
+                      <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-bold text-foreground sm:text-sm">{item.title}</p>
+                      <p className="mt-0.5 text-[11px] leading-4 text-slate-600 sm:text-xs sm:leading-5">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
+                </ScrollReveal>
               </li>
             ))}
           </ul>
         </Container>
       </div>
 
+      {/* 5. Zig-Zag Connected Route for 4 Core Services */}
       <Container>
-        {/* 3. 4 Core Services Bento Grid */}
-        <Section id="services-grid" headingId="services-heading">
-          <div className="max-w-2xl">
-            <Badge tone="accent">4 Core Services</Badge>
-            <h2
-              id="services-heading"
-              className="mt-3 text-3xl font-bold tracking-tight text-foreground"
-            >
-              Everything Your Journey &amp; Vehicle Need in Patna
-            </h2>
-            <p className="mt-2 text-base text-slate-600">
-              Explore dedicated services across Boring Road, Bailey Road, Kankarbagh,
-              Patna Junction, and Patna Airport.
-            </p>
-          </div>
+        <ServicesZigzagRoute />
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {SERVICE_LIST.map((service) => {
-              const Icon = SERVICE_ICONS[service.slug];
-              return (
-                <Card key={service.slug} className="flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-mint text-brand">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div className="flex h-16 w-24 items-center justify-center overflow-hidden rounded-xl bg-mint-soft p-1.5">
-                        <Image
-                          src={service.image.src}
-                          alt={service.image.alt}
-                          width={service.image.width}
-                          height={service.image.height}
-                          className="h-full w-auto object-contain"
-                        />
-                      </div>
-                    </div>
-                    <CardTitle className="mt-4 text-xl">{service.name}</CardTitle>
-                    <CardDescription>{service.metaDescription}</CardDescription>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-teal-50 pt-4">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-secondary"
-                    >
-                      Explore {service.shortName}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                    <Link
-                      href="#lead-callback"
-                      className="text-xs font-semibold text-slate-600 hover:text-brand"
-                    >
-                      Get Callback
-                    </Link>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        </Section>
-
-        {/* 4. How Tycood Works */}
+        {/* 6. How Tycood Works (with Animated Patna Commuter Character) */}
         <Section headingId="how-it-works-heading" className="border-t border-teal-100">
-          <h2
-            id="how-it-works-heading"
-            className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-          >
-            How Tycood Works
-          </h2>
-          <ol className="mt-6 grid gap-6 md:grid-cols-3">
-            {HOME_HOW_IT_WORKS.map((item) => (
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="max-w-2xl">
+              <Badge tone="accent">Simple 3-Step Flow</Badge>
+              <h2
+                id="how-it-works-heading"
+                className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl"
+              >
+                How Tycood Works in Patna
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+                Book rides, reserve parking, send goods, or call a doorstep mechanic in
+                three simple steps.
+              </p>
+            </div>
+            <div className="hidden sm:block">
+              <CommuterCharacter />
+            </div>
+          </div>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            {HOME_HOW_IT_WORKS.map((item, idx) => (
               <li key={item.step}>
-                <Card className="h-full bg-mint-soft/50">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
-                    {item.step}
-                  </span>
-                  <CardTitle className="mt-4">{item.title}</CardTitle>
-                  <CardDescription>{item.description}</CardDescription>
-                </Card>
+                <ScrollReveal variant="fade-up" delayMs={idx * 90} className="h-full">
+                  <Card className="h-full border-teal-100 bg-mint-soft/60">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-brand to-brand-secondary text-sm font-extrabold text-white shadow-sm">
+                      {item.step}
+                    </span>
+                    <CardTitle className="mt-4">{item.title}</CardTitle>
+                    <CardDescription>{item.description}</CardDescription>
+                  </Card>
+                </ScrollReveal>
               </li>
             ))}
           </ol>
         </Section>
+      </Container>
 
-        {/* 5. App Showcase & Visual Preview */}
+      {/* 7. Patna Numbers & Customer Testimonials */}
+      <ImpactAndReviews />
+
+      <Container>
+        {/* 8. Sleek Mobile App Preview Showcase */}
         <Section headingId="app-showcase-heading" className="border-t border-teal-100">
-          <div className="grid items-center gap-10 rounded-3xl border border-teal-100 bg-mint-soft p-6 sm:p-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <Badge tone="accent">Tycood Mobile App</Badge>
+          <ScrollReveal variant="zoom-in">
+            <div className="relative grid items-center gap-8 overflow-hidden rounded-[2rem] border border-teal-200/80 bg-linear-to-br from-mint-soft via-white to-mint p-5 shadow-sm sm:gap-10 sm:p-10 lg:grid-cols-12">
+            <p
+              aria-hidden="true"
+              className="font-display pointer-events-none absolute -bottom-4 left-6 text-5xl font-black tracking-[0.18em] text-brand/[0.045] select-none sm:text-7xl"
+            >
+              TYCOOD APP
+            </p>
+
+            <div className="relative lg:col-span-7">
+              <Badge tone="accent">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Tycood Mobile App Ready
+              </Badge>
               <h2
                 id="app-showcase-heading"
-                className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+                className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
               >
-                Download Tycood on Android &amp; iOS — Built for Patna Commuters
+                Download Tycood on Android &amp; iOS — Built for Patna
               </h2>
-              <p className="mt-3 text-base leading-7 text-slate-600">
-                Whether you need a daily cab, secure parking near busy Patna markets,
-                goods transport, or emergency roadside repair &amp; car wash, everything is
-                one tap away.
+              <p className="mt-4 text-base leading-7 text-slate-600">
+                One lightweight mobile app replaces four separate bookings. Compare fares,
+                locate verified parking bays, dispatch mini-trucks, or call a doorstep
+                mechanic in seconds.
               </p>
-              <AppDownloadActions className="mt-6" />
+              <AppDownloadActions className="mt-7" />
             </div>
-            <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-              <div className="flex items-center justify-center rounded-2xl border border-teal-100 bg-white p-4">
-                <Image
-                  src="/images/tycood-parking-map.png"
-                  alt="Tycood smart map pin for finding parking and pickups in Patna"
-                  width={153}
-                  height={139}
-                  className="h-28 w-auto object-contain"
-                />
-              </div>
-              <div className="flex items-center justify-center rounded-2xl border border-teal-100 bg-white p-4">
-                <Image
-                  src="/images/tycood-car-wash-mechanic.jpg"
-                  alt="Tycood verified mechanic and foam car wash care"
-                  width={297}
-                  height={305}
-                  className="h-28 w-auto rounded-lg object-contain"
-                />
+
+            <div className="relative lg:col-span-5">
+              <div className="mx-auto max-w-xs rounded-[2.2rem] border-4 border-brand bg-brand p-3 shadow-2xl shadow-brand/20">
+                <div className="rounded-[1.6rem] bg-white p-4">
+                  <div className="flex items-center justify-between border-b border-teal-50 pb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-brand text-white">
+                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <span className="text-sm font-extrabold text-foreground">Tycood</span>
+                    </div>
+                    <span className="rounded-full bg-mint px-2.5 py-0.5 text-[10px] font-bold text-brand">
+                      Patna, BR
+                    </span>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-2 gap-2.5">
+                    {[
+                      { name: "Cab Ride", img: "/images/tycood-cab-sedan.png", w: 193, h: 131 },
+                      { name: "Parking", img: "/images/tycood-parking-map.png", w: 153, h: 139 },
+                      {
+                        name: "Logistics",
+                        img: "/images/tycood-hero-mobility.jpg",
+                        w: 1024,
+                        h: 1010,
+                      },
+                      {
+                        name: "Mechanic",
+                        img: "/images/tycood-car-wash-mechanic.jpg",
+                        w: 297,
+                        h: 305,
+                      },
+                    ].map((tile) => (
+                      <div
+                        key={tile.name}
+                        className="rounded-xl border border-teal-100 bg-mint-soft p-2.5 text-center"
+                      >
+                        <div className="flex h-12 items-center justify-center">
+                          <Image
+                            src={tile.img}
+                            alt={tile.name}
+                            width={tile.w}
+                            height={tile.h}
+                            className="h-full w-auto rounded-md object-contain"
+                          />
+                        </div>
+                        <p className="mt-1.5 text-xs font-bold text-foreground">{tile.name}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 rounded-xl bg-brand p-3 text-white">
+                    <p className="text-[11px] font-semibold text-teal-200">
+                      PATNA EXPRESS SUPPORT
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold">
+                      Verified Partners • Live Tracking
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          </ScrollReveal>
         </Section>
 
-        {/* 6. Partner CTA Banner */}
+        {/* 9. Partner Gradient Banner (with Animated Driver / Captain Character) */}
         <Section className="py-6">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand p-8 text-white sm:flex-row sm:items-center sm:p-10">
-            <div className="max-w-xl">
-              <Badge tone="dark">Partner With Tycood in Patna</Badge>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                Own a Cab, Parking Space, Tempo, or Garage?
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-teal-100 sm:text-base">
-                Join Tycood&apos;s launch partner network in Patna, Bihar and grow your
-                daily bookings with zero complicated setup.
-              </p>
+          <ScrollReveal variant="fade-up">
+            <div className="relative overflow-hidden rounded-[2rem] bg-linear-to-r from-[#073A39] via-brand to-brand-secondary p-6 text-white shadow-lg sm:p-10">
+              <div className="bg-grid-dark pointer-events-none absolute inset-0 opacity-40" />
+              <div className="relative flex flex-col items-center justify-between gap-8 lg:flex-row">
+                <div className="max-w-xl">
+                  <Badge tone="dark">Partner With Tycood in Patna</Badge>
+                  <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    Own a Cab, Parking Plot, Tempo, or Service Garage?
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-6 text-teal-50 sm:text-base">
+                    Join Tycood&apos;s launch partner network in Patna, Bihar and receive
+                    consistent daily customer demand with zero complicated setup.
+                  </p>
+                  <div className="mt-6">
+                    <LinkButton href="/partner" variant="light" size="lg">
+                      Become a Partner
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </LinkButton>
+                  </div>
+                </div>
+                <PartnerDriverCharacter />
+              </div>
             </div>
-            <LinkButton href="/partner" variant="light" size="lg" className="shrink-0">
-              Become a Partner
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </LinkButton>
-          </div>
+          </ScrollReveal>
         </Section>
 
-        {/* 7. FAQ Section */}
-        <FaqSection items={HOME_FAQS} heading="Patna Launch & Service FAQs" />
+        {/* 10. FAQs */}
+        <ScrollReveal variant="fade-up">
+          <FaqSection items={HOME_FAQS} heading="Patna Launch & Service FAQs" />
+        </ScrollReveal>
 
-        {/* 8. Lead Capture Form */}
+        {/* 11. Split Executive Lead Capture Section */}
         <Section
           id="lead-callback"
           headingId="lead-form-heading"
-          className="border-t border-teal-100"
+          className="relative overflow-hidden border-t border-teal-100"
         >
-          <div className="mx-auto max-w-3xl">
-            <LeadCaptureForm sourcePage="/" />
+          <p
+            aria-hidden="true"
+            className="font-display pointer-events-none absolute right-0 bottom-2 text-5xl font-black tracking-[0.16em] text-brand/[0.035] select-none sm:text-7xl"
+          >
+            PATNA BIHAR
+          </p>
+
+          <div className="relative grid items-start gap-8 lg:grid-cols-12">
+            <ScrollReveal variant="fade-left" className="space-y-5 lg:col-span-5">
+              <div className="flex flex-col items-start gap-4 min-[420px]:flex-row min-[420px]:items-center">
+                <SupportAdvisorCharacter />
+                <div>
+                  <Badge tone="accent">Instant Lead &amp; Support Desk</Badge>
+                  <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                    Talk to Our Patna Team — Zero Login Needed
+                  </h2>
+                </div>
+              </div>
+              <p className="text-sm leading-6 text-slate-600 sm:text-base">
+                Looking for an airport cab, monthly parking near Boring Road, business
+                logistics, or mechanic help? Request a callback and our team will reach you
+                fast.
+              </p>
+
+              <div className="space-y-3 pt-2">
+                <div className="flex items-start gap-3 rounded-2xl border border-teal-100 bg-mint-soft p-4">
+                  <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-bold text-foreground">Fast Patna Callback</p>
+                    <p className="text-xs text-slate-600">
+                      Direct call or WhatsApp follow-up from our local desk.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-2xl border border-teal-100 bg-mint-soft p-4">
+                  <ShieldCheck
+                    className="mt-0.5 h-5 w-5 shrink-0 text-brand"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-sm font-bold text-foreground">
+                      100% Verified Local Partners
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Upfront estimates before any ride, parking pass, or repair.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={getWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-secondary"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp Now
+                </a>
+                <a
+                  href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-teal-200 bg-white px-4 text-sm font-semibold text-foreground hover:bg-mint-soft"
+                >
+                  <PhoneCall className="h-4 w-4 text-brand" aria-hidden="true" />
+                  {siteConfig.phone}
+                </a>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal variant="fade-right" delayMs={100} className="lg:col-span-7">
+              <LeadCaptureForm sourcePage="/" />
+            </ScrollReveal>
           </div>
         </Section>
       </Container>

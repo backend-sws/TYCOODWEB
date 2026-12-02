@@ -16,7 +16,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <Container className="py-24 text-center">
+    <Container className="pt-32 pb-24 text-center">
       <h1 className="text-2xl font-bold tracking-tight text-foreground">
         Something went wrong
       </h1>
