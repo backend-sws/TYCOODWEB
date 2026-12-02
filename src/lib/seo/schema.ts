@@ -21,7 +21,13 @@ export function buildOrganizationSchema(): JsonLdNode {
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
-    sameAs: [siteConfig.links.github, siteConfig.links.x],
+    email: siteConfig.email,
+    telephone: siteConfig.phone,
+    areaServed: {
+      "@type": "City",
+      name: `${siteConfig.city}, ${siteConfig.state}`,
+    },
+    sameAs: [siteConfig.links.x, siteConfig.links.instagram],
   };
 }
 
@@ -40,6 +46,66 @@ export function buildWebSiteSchema(): JsonLdNode {
   };
 }
 
+export function buildLocalBusinessSchema(): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${siteConfig.url}/#localbusiness`,
+    name: `${siteConfig.name} — ${siteConfig.city}`,
+    url: siteConfig.url,
+    telephone: siteConfig.phone,
+    email: siteConfig.email,
+    image: new URL("/images/tycood-hero-mobility.jpg", siteConfig.url).toString(),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: siteConfig.city,
+      addressRegion: siteConfig.state,
+      addressCountry: siteConfig.country,
+    },
+    areaServed: {
+      "@type": "City",
+      name: `${siteConfig.city}, ${siteConfig.state}`,
+    },
+  };
+}
+
+export function buildMobileAppSchema(): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: `${siteConfig.name} — Cab, Parking, Logistics & Mechanic`,
+    operatingSystem: "Android, iOS",
+    applicationCategory: "TravelApplication",
+    downloadUrl: siteConfig.playStoreUrl,
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+  };
+}
+
+export function buildServiceSchema(params: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: params.name,
+    description: params.description,
+    serviceType: params.serviceType,
+    url: new URL(params.path, siteConfig.url).toString(),
+    provider: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    areaServed: {
+      "@type": "City",
+      name: `${siteConfig.city}, ${siteConfig.state}`,
+    },
+  };
+}
+
 export function buildBreadcrumbSchema(items: BreadcrumbItem[]): JsonLdNode {
   return {
     "@context": "https://schema.org",
@@ -50,38 +116,6 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]): JsonLdNode {
       name: item.label,
       item: new URL(item.href, siteConfig.url).toString(),
     })),
-  };
-}
-
-export function buildArticleSchema(params: {
-  title: string;
-  description: string;
-  path: string;
-  datePublished: string;
-  dateModified?: string;
-  authorName: string;
-  image?: string;
-}): JsonLdNode {
-  const url = new URL(params.path, siteConfig.url).toString();
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: params.title,
-    description: params.description,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": url,
-    },
-    image: new URL(params.image ?? siteConfig.ogImage, siteConfig.url).toString(),
-    datePublished: params.datePublished,
-    dateModified: params.dateModified ?? params.datePublished,
-    author: {
-      "@type": "Person",
-      name: params.authorName,
-    },
-    publisher: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
   };
 }
 

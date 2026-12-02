@@ -1,27 +1,40 @@
 import type { NavItem } from "@/types";
 
 export const mainNav: NavItem[] = [
-  { title: "Home", href: "/" },
-  { title: "Architecture", href: "/architecture" },
-  { title: "SEO Guide", href: "/#seo-components" },
+  { title: "Cab Booking", href: "/services/cab-booking" },
+  { title: "Parking", href: "/services/parking" },
+  { title: "Logistics", href: "/services/logistics" },
+  { title: "Mechanic", href: "/services/mechanic" },
+  { title: "Partner", href: "/partner" },
+  { title: "About", href: "/about" },
+  { title: "Contact", href: "/contact" },
 ];
 
 export const footerNav: { heading: string; items: NavItem[] }[] = [
   {
-    heading: "Platform",
+    heading: "Services in Patna",
     items: [
-      { title: "Home", href: "/" },
-      { title: "Architecture", href: "/architecture" },
-      { title: "Sitemap", href: "/sitemap.xml" },
-      { title: "Robots", href: "/robots.txt" },
+      { title: "Cab Booking", href: "/services/cab-booking" },
+      { title: "Smart Parking", href: "/services/parking" },
+      { title: "Logistics & Tempo", href: "/services/logistics" },
+      { title: "Mechanic & Car Wash", href: "/services/mechanic" },
     ],
   },
   {
-    heading: "Standards",
+    heading: "Company",
     items: [
-      { title: "JSON-LD Schemas", href: "/#seo-components" },
-      { title: "Core Web Vitals", href: "/architecture#performance" },
-      { title: "Health Check API", href: "/api/health" },
+      { title: "Partner With Tycood", href: "/partner" },
+      { title: "About Tycood", href: "/about" },
+      { title: "Contact & Callback", href: "/contact" },
+      { title: "Sitemap", href: "/sitemap.xml" },
+    ],
+  },
+  {
+    heading: "Legal",
+    items: [
+      { title: "Privacy Policy", href: "/privacy-policy" },
+      { title: "Terms of Service", href: "/terms" },
+      { title: "Robots", href: "/robots.txt" },
     ],
   },
 ];

@@ -6,7 +6,12 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { constructMetadata } from "@/lib/seo/metadata";
-import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/seo/schema";
+import {
+  buildLocalBusinessSchema,
+  buildMobileAppSchema,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from "@/lib/seo/schema";
 import { siteConfig } from "@/config/site";
 
 const geistSans = Geist({
@@ -28,7 +33,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
+        <JsonLd
+          data={[
+            buildOrganizationSchema(),
+            buildWebSiteSchema(),
+            buildLocalBusinessSchema(),
+            buildMobileAppSchema(),
+          ]}
+        />
         <SkipToContent />
         <SiteHeader />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">

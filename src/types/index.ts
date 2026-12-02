@@ -1,3 +1,11 @@
+export type ServiceSlug =
+  | "cab-booking"
+  | "parking"
+  | "logistics"
+  | "mechanic";
+
+export type LeadInterest = ServiceSlug | "partner" | "general";
+
 export interface NavItem {
   title: string;
   href: string;
@@ -8,17 +16,25 @@ export interface NavItem {
 export interface SiteConfig {
   name: string;
   shortName: string;
+  tagline: string;
   description: string;
   url: string;
+  city: string;
+  state: string;
+  country: string;
   locale: string;
   language: string;
   twitterHandle: string;
   email: string;
+  phone: string;
+  whatsappNumber: string;
+  playStoreUrl: string;
+  appStoreUrl: string;
   ogImage: string;
   lastUpdated: string;
   links: {
-    github: string;
     x: string;
+    instagram: string;
   };
 }
 

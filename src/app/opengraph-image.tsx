@@ -18,27 +18,28 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: "64px",
-          background: "#0a0a0a",
-          color: "#fafafa",
+          padding: "72px",
+          background: "linear-gradient(135deg, #071A1A 0%, #0D5C5B 65%, #1E8C84 100%)",
+          color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
             fontSize: 22,
-            color: "#34d399",
-            marginBottom: 16,
-            fontWeight: 600,
+            color: "#9CE3DA",
+            marginBottom: 18,
+            fontWeight: 700,
+            letterSpacing: "0.08em",
           }}
         >
-          ENTERPRISE NEXT.JS + SEO STARTER
+          PATNA, BIHAR • 4-IN-1 MOBILITY APP
         </div>
         <div
           style={{
-            fontSize: 64,
-            fontWeight: 700,
-            lineHeight: 1.15,
+            fontSize: 72,
+            fontWeight: 800,
+            lineHeight: 1.1,
             marginBottom: 24,
           }}
         >
@@ -46,13 +47,13 @@ export default function OpenGraphImage() {
         </div>
         <div
           style={{
-            fontSize: 28,
-            color: "#a1a1aa",
-            maxWidth: 920,
+            fontSize: 30,
+            color: "#E8F6F4",
+            maxWidth: 960,
             lineHeight: 1.4,
           }}
         >
-          {siteConfig.description}
+          Cab Booking, Smart Parking, Logistics &amp; Mechanic Services in Patna.
         </div>
       </div>
     ),

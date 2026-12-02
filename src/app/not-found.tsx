@@ -10,7 +10,7 @@ export default function NotFound() {
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
         Page not found
       </h1>
-      <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 text-sm text-slate-600">
         The page you requested does not exist or has moved.
       </p>
       <div className="mt-6">

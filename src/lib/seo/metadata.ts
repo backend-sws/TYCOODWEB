@@ -9,8 +9,6 @@ export interface ConstructMetadataOptions {
   keywords?: string[];
   noIndex?: boolean;
   type?: "website" | "article";
-  publishedTime?: string;
-  modifiedTime?: string;
 }
 
 /**
@@ -24,18 +22,16 @@ export function constructMetadata({
   keywords,
   noIndex = false,
   type = "website",
-  publishedTime,
-  modifiedTime,
 }: ConstructMetadataOptions = {}): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = new URL(normalizedPath, siteConfig.url).toString();
   const fullTitle = title
     ? `${title} | ${siteConfig.name}`
-    : `${siteConfig.name} — Enterprise Next.js & SEO Starter`;
+    : `${siteConfig.name} — Cab, Parking, Logistics & Mechanic App in Patna`;
 
   return {
     title: title ?? {
-      default: `${siteConfig.name} — Enterprise Next.js & SEO Starter`,
+      default: `${siteConfig.name} — Cab, Parking, Logistics & Mechanic App in Patna`,
       template: `%s | ${siteConfig.name}`,
     },
     description,
@@ -51,8 +47,6 @@ export function constructMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type,
-      ...(publishedTime ? { publishedTime } : {}),
-      ...(modifiedTime ? { modifiedTime } : {}),
       images: [
         {
           url: image,

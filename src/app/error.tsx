@@ -20,7 +20,7 @@ export default function GlobalError({
       <h1 className="text-2xl font-bold tracking-tight text-foreground">
         Something went wrong
       </h1>
-      <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 text-sm text-slate-600">
         An unexpected error occurred while rendering this route.
       </p>
       <div className="mt-6">

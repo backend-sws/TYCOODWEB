@@ -20,7 +20,7 @@ export function SeoBreadcrumbs({ items, className }: SeoBreadcrumbsProps) {
     <>
       <JsonLd data={buildBreadcrumbSchema(items)} />
       <nav aria-label="Breadcrumbs" className={cn("breadcrumb text-sm", className)}>
-        <ol className="flex flex-wrap items-center gap-2 text-zinc-600 dark:text-zinc-400">
+        <ol className="flex flex-wrap items-center gap-2 text-slate-600">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             return (
